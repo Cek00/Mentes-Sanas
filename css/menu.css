@@ -1,0 +1,156 @@
+:root {
+    --primary: 203, 64%, 30%;
+    --background: 266, 16%, 92%;
+    --background-secondary: 203, 64%, 30%;
+    --background-secondary-dark: 203, 64%, 30%;
+    --background-secondary-light: 166, 60%, 65%, 0.67;
+    --text-primary: 0, 0%, 0%;
+    --black: 0, 0%, 0%;
+    --white: 0, 0%, 100%;
+    --quite-gray: 0, 0%, 100%;
+    --font-main: "Poppins", sans-serif;
+    --navbar-buttons: 2.4rem;
+    --transition-main: .175, .685, .32;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    font-family: var(--font-main);
+    background-color: hsl(var(--background));
+    box-sizing: border-box;
+}
+
+.flexbox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.flexbox-left {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+.flexbox-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ======== NAVBAR ======== */
+
+#navbar {
+    top: 60px;
+    left: 0;
+    padding: 0;
+    width: 4em; /* cerrado */
+    height: 200vh;
+    position: fixed;
+    background-color: #1c3f81;;
+    transition: width .35s cubic-bezier(var(--transition-main), 1);
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 200;
+}
+
+#navbar:hover {
+    width: 15em; /* expandido */
+}
+
+#navbar::-webkit-scrollbar {
+    width: 8px;
+    background-color: hsl(var(--background-secondary));
+}
+#navbar::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--primary));
+}
+
+/* Items */
+.navbar-items {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+/* Logo */
+.navbar-logo {
+    margin: 0 0 2em 0;
+    width: 100%;
+    height: 5em;
+    background: #1c3f81;
+}
+.navbar-logo svg {
+    height: 2em;
+    fill: hsl(var(--white));
+}
+
+/* Items generales */
+.navbar-item {
+    width: 100%;
+}
+.navbar-item-inner {
+    padding: 1em .8em;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    color: hsl(var(--quite-gray));
+    border-radius: .25em;
+    text-decoration: none;
+    transition: all .2s cubic-bezier(var(--transition-main), 1);
+}
+.navbar-item-inner:hover {
+    color: hsl(var(--white));
+    background: hsl(var(--background-secondary-light));
+    box-shadow: 0 17px 30px -10px hsla(var(--black), .25);
+}
+
+/* Íconos FontAwesome */
+.navbar-item-inner i {
+    font-size: 1.4rem;
+    width: 2.5rem;   
+    min-width: 2.5rem;
+    text-align: center;
+}
+
+/* Texto del menú */
+.link-text {
+    margin-left: 10px;
+    width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 0;
+    transition: all .35s cubic-bezier(var(--transition-main), 1);
+}
+
+/* Mostrar texto cuando se expande */
+#navbar:hover .link-text {
+    width: auto;
+    opacity: 1;
+}
+
+/* ====== MAIN ====== */
+#main {
+    margin-left: 2em; /* deja espacio al menú cerrado */
+    padding: 2em;
+    transition: margin-left .35s cubic-bezier(var(--transition-main), 1);
+}
+#navbar:hover ~ #main {
+    margin-left: 10em; /* ajusta cuando menú se expande */
+}
+
+
+body {
+    padding-left: 4em; /* espacio cuando el menú está cerrado */
+    transition: padding-left .35s ease;
+}
+
+#navbar:hover {
+    width: 15em;
+}
+
+#navbar:hover ~ body,
+body.menu-open {
+    padding-left: 15em; /* espacio cuando el menú está abierto */
+}
+
+

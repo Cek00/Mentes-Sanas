@@ -1,0 +1,618 @@
+/*cuerpo de la pagina modifica el contenido en general */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    
+}
+
+/* estilo titulos*/
+/* Contenedor general del título */
+.tit-container {
+    margin-bottom: 22px;
+}
+
+.tit-text {
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 4px;
+}
+
+.comentario-card {
+    border-left: 4px solid green;
+    transition: 0.3s;
+}
+.comentario-card:hover {
+    transform: scale(1.01);
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.btn-edit:hover { color: #0a7a18 !important; }
+.btn-del:hover { color: #b30000 !important; }
+
+
+
+/* seccion */
+
+section, .content {
+    margin-left: 220px;
+    padding: 30px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    section, .content {
+        margin-left: 0;   /* <== Elimina el espacio del menú */
+        padding: 15px;
+    }
+}
+
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #1e293b;
+    font-weight: 600;
+}
+h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 22px;
+    color: #1e293b;  /* azul oscuro elegante */
+    margin-bottom: 8px;
+}
+
+hr {
+    border: none;
+    height: 3px;
+    background: linear-gradient(to right, #1e293b, #64748b); /* degradado azul */
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.tit-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tit-icon {
+    font-size: 30px;
+    color: #1e293b; /* azul oscuro */
+}
+
+#basu{
+    color: rgb(123, 4, 4);
+}
+#lapi       {
+    color: rgb(53, 105, 33);
+}
+
+
+/* ==============================
+   Fondo elegante solo en index
+   ============================== */
+
+/* ===== Contenedor principal ===== */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+
+body.inicio {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: linear-gradient(135deg, #2f3571, #233a8b); /* azul suave + verde agua */
+    overflow: hidden;
+}
+
+/* Overlay sutil para resaltar la caja */
+body.inicio::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(3px);
+    z-index: 1;
+}
+
+/* Caja de login (.inis)*/
+.inis {
+    width: 380px;
+    padding: 35px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    backdrop-filter: blur(12px);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: aparecer 0.8s ease;
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+/* Animación */
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Título*/
+.inis h2 {
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #1c4d6e;
+}
+
+/* ===== Inputs ===== */
+
+.inis .form-control {
+    border-radius: 8px;
+    height: 45px;
+}
+
+/* ===== Iconos ===== */
+.inis label i {
+    margin-right: 6px;
+    color: #1c4d6e;
+}
+
+/* ===== Botón ingresar ===== */
+.btn-login {
+    background: #1b5e85;
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    height: 45px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background: #174d6d;
+}
+
+/* Partículas */
+body.inicio::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: particulas 60s linear infinite;
+    z-index: 0;
+}
+
+@keyframes particulas {
+    0% { transform: translate(0,0) rotate(0deg); }
+    100% { transform: translate(20%,20%) rotate(360deg); }
+}
+
+/* ===== Enlace inferior ===== */
+.recover {
+    margin-top: 15px;
+}
+
+.recover a {
+    color: #003d66;
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+
+/* ===== Error ===== */
+.derr {
+    background: rgb(255, 193, 193);
+    color: rgb(158, 0, 0);
+    border-left: 4px solid red;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    text-align: left;
+}
+
+
+#men{
+    display: none;
+    width: 500px;
+    height: auto;
+    right: 2px;
+    top: 175px;
+    position: fixed;
+    background-color: #ffffff;
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    transition: opacity 0.5s;
+    opacity: 0;
+    z-index: 9999;
+}
+
+/* Perfil del usuario (esquina superior derecha) */
+.pf {
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    background-color: #1c3f81;
+    padding: 8px 12px;
+    border-radius: 29px 0px 0px 29px;
+    box-shadow: -2px 4px 8px #32db9a65;
+    color: #fff;
+    z-index: 1200;
+}
+
+.divpf {
+    display: inline-block;
+    padding: 0 6px;
+}
+
+.divico1 i {
+    font-size: 22px;
+    color: #fff;
+}
+
+.divtex {
+    font-weight: bold;
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.divtex small {
+    font-weight: normal;
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+.divico2 a i {
+    font-size: 22px;
+    transition: transform 0.2s ease;
+}
+
+.divico2 a i:hover {
+    transform: scale(1.1);
+    color: #32dbcd !important;
+}
+
+/*movil perfil*/
+
+/* Evitar que el perfil (.pf) se monte sobre el header en móviles */
+@media (max-width: 768px) { 
+    .pf {
+        top: 80px !important; /* Ajusta según altura real del header */
+        right: 10px !important;
+        padding: 6px 10px;
+        border-radius: 20px;
+        transform: scale(0.9);
+    }
+
+    .divico1 i,
+    .divico2 a i {
+        font-size: 18px;
+    }
+
+    .divtex {
+        font-size: 11px;
+    }
+
+    .divtex small {
+        font-size: 10px;
+    }
+}
+
+
+/* donde va el logo y el titulo */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;   /* <=== ARREGLADO */
+    height: 70px;
+    background: #1c3f81;  
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    color: #f1f5f9;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 6px rgba(255, 255, 255, 0.2);
+    z-index: 1100;
+}
+
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+}
+
+.logo {
+    width: 70px;   
+    height: auto;
+    display: block;
+}
+
+.titulo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* ==============================
+   Estilo del Footer (similar al Header)
+   ============================== */
+.footer {
+    width: 100%;
+    background: #1c3f81;
+    color: #f1f5f9;
+    padding: 15px 20px;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column; /* <== Todo debajo del otro */
+    align-items: center;
+    gap: 5px;
+    line-height: 1.4;
+}
+
+.footer-content a {
+    color: #6adfc1;
+    text-decoration: none;
+}
+
+.footer-content a:hover {
+    color: #ffffff;
+}
+
+/* MOBILE FIX */
+@media (max-width: 480px) {
+    .footer {
+        padding: 20px 12px;
+    }
+
+    .footer-content span,
+    .footer-content a {
+        font-size: 14px;
+    }
+}
+ /*menu*/
+
+.sidebar-menu {
+    position: fixed;
+    top: 60px; 
+    left: 0;
+    width: 150px;
+    height: calc(100% - 60px);
+    background: #1c5b81;
+    padding-top: 20px;
+    overflow-x: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+
+.sidebar-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: #f1f5f9;
+    text-decoration: none;
+    font-size: 15px;
+    border-radius: 8px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.sidebar-menu-item:hover {
+    background: #1e293b;
+    color: #6adfc2ab;
+}
+
+.sidebar-menu-item i {
+    font-size: 18px;
+}
+
+
+.btn {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    -webkit-appearance: none;  
+    -moz-appearance: none;
+    appearance: none;
+    box-shadow: 0 4px 8px #ffffff;
+}
+
+
+.btn-base {
+    background: linear-gradient(135deg, #1c3f81, #1c3f81); /* azul degradado */
+    color: #ffffff;
+}
+
+
+.btn-base:hover {
+    background: linear-gradient(135deg, #3b82f6, #3b82f6);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px #1c3f81;
+    color: #ffffff;
+}
+
+
+.btn-inis:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+}
+
+.btn-inis {
+    background: linear-gradient(135deg, #3b82f6, #17fce9); /* azul degradado */
+    color: #ffffff;
+}
+
+
+.btn-inis:hover {
+    background: linear-gradient(135deg, #17fce9, #3b82f6);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 255, 47, 0.25);
+}
+
+
+.btn-inis:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+}
+
+.material-symbols-outlined {
+    font-size: 30px;
+  font-variation-settings:
+  'FILL' 1,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 48 !important;
+}
+
+/* ==============================
+Estilo del formulario paginas
+============================== */
+
+.bg-dark {
+    --bs-bg-opacity: 1;
+    background-color: #1c3f81 !important;
+}
+
+.table-dark {
+    --bs-table-color: #fff;
+    --bs-table-bg: #1c3f81;
+    --bs-table-border-color: #4d5154;
+    --bs-table-striped-bg: #2c3034;
+    --bs-table-striped-color: #fff;
+    --bs-table-active-bg: #373b3e;
+    --bs-table-active-color: #fff;
+    --bs-table-hover-bg: #323539;
+    --bs-table-hover-color: #fff;
+    color: var(--bs-table-color);
+    border-color: var(--bs-table-border-color);
+}
+
+.btn-outline-dark {
+    --bs-btn-color: #1c3f81;
+    --bs-btn-border-color: #2d75be;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #1c3f81;
+    --bs-btn-hover-border-color: #212529;
+    --bs-btn-focus-shadow-rgb: 33, 37, 41;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #1c3f81;
+    --bs-btn-active-border-color: #212529;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #212529;
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: #212529;
+    --bs-gradient: none;
+}
+
+/* ==============================
+Estilo btonones secundarios
+============================== */
+
+.btn-secondary {
+    background: linear-gradient(135deg, #811c1c, #811c1c); /* azul degradado */
+    color: #ffffff;
+}
+
+/* ==============================
+Estilo tablas en movil
+============================== */
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table td {
+    white-space: nowrap;
+}
+
+
+/* ===== FIX: evitar que el header tape los títulos en móvil ===== */
+@media (max-width: 768px) {
+    body {
+        padding-top: 90px; /* Ajusta entre 80–100 según lo veas */
+    }
+}
+
+
+/* ===== LOGIN RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+    /* Ajusta el espacio para que el header no lo tape */
+    body {
+        padding-top: 120px; /* si tu header es más pequeño, baja este número */
+    }
+
+    /* Contenedor general */
+    .login-container {
+        width: 90% !important;
+        margin: 0 auto !important;
+        padding: 10px !important;
+    }
+
+    /* Caja del login */
+    .inis {
+        padding: 20px !important;
+        border-radius: 10px;
+    }
+
+    .inis h2 {
+        font-size: 1.6rem;
+        text-align: center;
+    }
+
+    /* Inputs más grandes */
+    .inis .form-group input {
+        font-size: 1rem !important;
+        padding: 12px !important;
+    }
+
+    /* Botón adaptado al móvil */
+    .btn-login {
+        font-size: 1rem !important;
+        padding: 12px !important;
+        width: 100% !important;
+    }
+
+    /* Mensaje de error */
+    .derr {
+        font-size: 0.9rem;
+        text-align: center;
+    }
+
+    /* Recuperar contraseña */
+    .recover {
+        text-align: center;
+        margin-top: 10px;
+    }
+    .recover a {
+        font-size: 0.9rem;
+    }
+}
